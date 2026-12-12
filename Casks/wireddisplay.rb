@@ -1,6 +1,6 @@
 cask "wireddisplay" do
-  version "0.5.17"
-  sha256 "d8f9172795002bd4b16c38568c3566e26ade180a05f9890b15ddf8d951b4cdf2"
+  version "0.5.18"
+  sha256 "d9d0126072f13101cbc9f6367bc4640c771f1e285990618fd18cbebe20d78f21"
 
   url "https://github.com/sibawono/WiredDisplay/releases/download/v#{version}/WiredDisplay-#{version}.dmg"
   name "WiredDisplay"
