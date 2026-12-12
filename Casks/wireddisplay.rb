@@ -1,6 +1,6 @@
 cask "wireddisplay" do
-  version "0.5.16"
-  sha256 "fe43a1345b3085047e6bef30e72a6bb2d941d5a29847c159518ccb809e5eecb8"
+  version "0.5.17"
+  sha256 "d8f9172795002bd4b16c38568c3566e26ade180a05f9890b15ddf8d951b4cdf2"
 
   url "https://github.com/sibawono/WiredDisplay/releases/download/v#{version}/WiredDisplay-#{version}.dmg"
   name "WiredDisplay"
@@ -10,20 +10,15 @@ cask "wireddisplay" do
   depends_on macos: ">= :sonoma"
 
   app "WiredDisplayHost.app"
-  app "Extras/SignRelay.app"
 
   zap trash: [
     "~/Library/Logs/WiredDisplayHost.log",
+    "~/Library/Preferences/app.wireddisplay.host.plist",
     "~/Library/Preferences/dev.wireddisplay.host.plist",
   ]
 
   caveats <<~EOS
-    WiredDisplayHost is ad-hoc signed. If macOS blocks it on first launch, run:
-      brew install --cask --no-quarantine sibawono/tap/wireddisplay
-    or allow it in System Settings > Privacy & Security.
-
-    Install the matching iPad app (WiredDisplay-#{version}.ipa) from:
-      https://github.com/sibawono/WiredDisplay/releases/tag/v#{version}
-    using the bundled SignRelay.app (installed in /Applications), AltStore, or SideStore.
+    Install the matching WiredDisplay iPad app via TestFlight:
+      https://testflight.apple.com/join/Jv2ZT4GU
   EOS
 end
